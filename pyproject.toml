@@ -1,0 +1,52 @@
+[build-system]
+requires      = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name        = "pymupdf-tesseract-smoke-test"
+version     = "0.1.0"
+description = "Smoke test da integração PyMuPDF + Tesseract: detecção adaptativa de PDF digital vs. imagem e extração de chunk com bounding box."
+readme      = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "pandas>=3.0.2",
+    # PyMuPDF — extração de texto nativo + integração com Tesseract via get_textpage_ocr()
+    # Nota: 'pymupdf' é o nome correto no PyPI desde a versão 1.24+ (antes era 'PyMuPDF')
+    "pymupdf>=1.27.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+
+[project.scripts]
+smoke-test = "pymupdf_tesseract_smoke_test:main"
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  DEPENDÊNCIA DE SISTEMA (não gerenciada pelo pip)
+# ─────────────────────────────────────────────────────────────────────────────
+#  Tesseract OCR >= 5.0 deve estar instalado no sistema operacional.
+#  O PyMuPDF localiza o binário automaticamente via PATH.
+#
+#  Ubuntu / Debian:
+#    sudo apt install tesseract-ocr tesseract-ocr-por tesseract-ocr-eng
+#
+#  macOS (Homebrew):
+#    brew install tesseract
+#    brew install tesseract-lang   # inclui todos os idiomas, ou instale individualmente
+#
+#  Windows:
+#    Instalador oficial: https://github.com/UB-Mannheim/tesseract/wiki
+#    Adicionar o diretório de instalação ao PATH.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+
